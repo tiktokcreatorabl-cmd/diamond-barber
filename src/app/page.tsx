@@ -5,12 +5,9 @@ import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import StatsBand from '@/components/StatsBand';
 import ServicesSection from '@/components/ServicesSection';
-import WhyUsBand from '@/components/WhyUsBand';
-import TeamSection from '@/components/TeamSection';
 import QuoteBand from '@/components/QuoteBand';
 import BookingSection from '@/components/BookingSection';
 import PricingSection from '@/components/PricingSection';
-import TestimonialsSection from '@/components/TestimonialsSection';
 import FAQSection from '@/components/FAQSection';
 import FinalCTA from '@/components/FinalCTA';
 import Footer from '@/components/Footer';
@@ -45,18 +42,16 @@ export default function App() {
     window.scrollTo({ top: 0 });
   };
 
-  // Scroll progress bar
   useEffect(() => {
     const bar = document.getElementById('scroll-progress');
-    const handleScroll = () => {
-      const pct = document.body.scrollHeight - window.innerHeight;
-      if (bar) bar.style.width = `${pct > 0 ? (window.scrollY / pct) * 100 : 0}%`;
+    const fn = () => {
+      const total = document.body.scrollHeight - window.innerHeight;
+      if (bar) bar.style.width = `${total > 0 ? (window.scrollY / total) * 100 : 0}%`;
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', fn, { passive: true });
+    return () => window.removeEventListener('scroll', fn);
   }, []);
 
-  // Refresh ScrollTrigger on page change
   useEffect(() => {
     const refresh = async () => {
       const { ScrollTrigger } = await import('gsap/ScrollTrigger');
@@ -74,31 +69,26 @@ export default function App() {
           <div className="gold-divider" />
           <ServicesSection onNavigate={navigate} />
           <QuoteBand />
-          <WhyUsBand />
-          <TeamSection />
-          <TestimonialsSection />
-          <div className="gold-divider" />
           <FinalCTA onNavigate={navigate} />
         </>
       );
       case 'services': return (
         <>
-          <PageHeader tag="Diamond Barber Shop" title="Nuestros servicios" italic="premium." />
+          <PageHeader tag="Barbershop DIAMOND" title="Nuestros servicios" italic="premium." />
           <ServicesSection onNavigate={navigate} />
-          <QuoteBand />
           <FinalCTA onNavigate={navigate} />
         </>
       );
       case 'booking': return (
         <>
-          <PageHeader tag="Reserva online" title="Tu cita en" italic="60 segundos." />
+          <PageHeader tag="Reserva online" title="Reserva tu cita" italic="online." />
           <BookingSection />
           <FinalCTA onNavigate={navigate} />
         </>
       );
       case 'pricing': return (
         <>
-          <PageHeader tag="Tarifas" title="Precios" italic="transparentes." />
+          <PageHeader tag="Tarifas" title="Precios" italic="sin sorpresas." />
           <PricingSection onNavigate={navigate} />
           <FinalCTA onNavigate={navigate} />
         </>

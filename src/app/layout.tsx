@@ -18,9 +18,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Diamond Barber Shop — Barbería de Lujo en Barcelona',
+  title: 'Barbershop DIAMOND — Sant Cugat del Vallès',
   description:
-    'Diamond Barber Shop. Cortes de precisión, afeitados clásicos y tratamientos capilares premium. Reserva tu cita hoy.',
+    'Barbershop DIAMOND en Sant Cugat del Vallès. Cortes, fades y afeitados. Más de 4.400 valoraciones en Google. Reserva online o llama al 624 51 72 83.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

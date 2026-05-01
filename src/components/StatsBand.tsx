@@ -3,10 +3,10 @@ import { useEffect, useRef } from 'react';
 import { revealSection } from '@/lib/gsap-utils';
 
 const STATS = [
-  { num: '10+', label: 'Años de experiencia', sub: 'Desde 2015 en Barcelona' },
-  { num: '3',   label: 'Master barbers',       sub: 'Formados en Europa' },
-  { num: '5k+', label: 'Clientes atendidos',   sub: 'Y siguen llegando' },
-  { num: '◆',   label: 'Barbería premium',      sub: 'Sin compromiso en calidad' },
+  { num: '4.415', label: 'valoraciones', sub: '★★★★★ en Google Maps' },
+  { num: '◆',    label: 'barbería premium', sub: 'Sant Cugat del Vallès' },
+  { num: '624',   label: '51 72 83', sub: 'Llámanos o pasa sin cita' },
+  { num: 'Lun–Sáb', label: 'abrimos', sub: '09:00 – 20:00 h' },
 ];
 
 export default function StatsBand() {
@@ -21,22 +21,17 @@ export default function StatsBand() {
       }}>
         {STATS.map((s, i) => (
           <div key={i} style={{
-            padding: '40px 28px', textAlign: 'center',
+            padding: '36px 24px', textAlign: 'center',
             borderRight: i < 3 ? '1px solid #1a1a1a' : 'none',
           }}>
             <div style={{
               fontFamily: 'var(--font-playfair,Georgia,serif)',
-              fontSize: s.num === '◆' ? 28 : 48, fontWeight: 700, lineHeight: 1, marginBottom: 8,
+              fontSize: s.num === '◆' ? 26 : s.num === 'Lun–Sáb' ? 22 : 40,
+              fontWeight: 700, lineHeight: 1, marginBottom: 8,
               color: s.num === '◆' ? '#c9a84c' : '#f0e8d8',
             }}>{s.num}</div>
-            <div style={{
-              fontFamily: 'var(--font-inter,sans-serif)',
-              fontSize: 12, fontWeight: 500, color: '#f0e8d8', letterSpacing: '0.04em', marginBottom: 4,
-            }}>{s.label}</div>
-            <div style={{
-              fontFamily: 'var(--font-inter,sans-serif)',
-              fontSize: 11, fontWeight: 300, color: '#5a5040',
-            }}>{s.sub}</div>
+            <div style={{ fontFamily:'var(--font-inter,sans-serif)', fontSize:12, fontWeight:500, color:'#a09080', marginBottom:3 }}>{s.label}</div>
+            <div style={{ fontFamily:'var(--font-inter,sans-serif)', fontSize:11, fontWeight:300, color:'#3a3028' }}>{s.sub}</div>
           </div>
         ))}
       </div>

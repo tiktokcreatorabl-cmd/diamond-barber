@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useState, useEffect } from 'react';
 import { PageId } from '@/lib/data';
 
@@ -43,7 +43,7 @@ export default function Nav({ current, onNavigate }: { current: PageId; onNaviga
           </div>
           <div>
             <div style={{ fontFamily: 'var(--font-inter,sans-serif)', fontSize: 14, fontWeight: 600, letterSpacing: '0.18em', color: '#f0e8d8', lineHeight: 1 }}>DIAMOND</div>
-            <div style={{ fontFamily: 'var(--font-inter,sans-serif)', fontSize: 8, fontWeight: 400, letterSpacing: '0.22em', color: '#c9a84c', lineHeight: 1, marginTop: 3 }}>BARBER SHOP</div>
+            <div style={{ fontFamily: 'var(--font-inter,sans-serif)', fontSize: 8, fontWeight: 400, letterSpacing: '0.22em', color: '#c9a84c', lineHeight: 1, marginTop: 3 }}>BARBERSHOP · SANT CUGAT</div>
           </div>
         </button>
 
@@ -114,3 +114,4 @@ export default function Nav({ current, onNavigate }: { current: PageId; onNaviga
     </nav>
   );
 }
+
